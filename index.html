@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>«№2 жалпы білім беретін орта мектебі» КММ</title>
+    <!-- Подключение современных шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Иконки FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            plum: '#4A148C',      /* Насыщенный фиолетовый для акцентов */
+                            purple: '#8E24AA',    /* Пастельно-фиолетовый основной */
+                            lavender: '#F3E5F5',  /* Светлый фон кнопок */
+                            accent: '#D29C2E',    /* Золотой из герба */
+                            navBg: '#E8D2F5',     /* Фон навигации */
+                            cardBg: '#FAFAFE',
+                            light: '#FAF4FE'      /* Мягкий фоновый цвет */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAF4FE;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .active-tab {
+            background-color: #8E24AA !important;
+            color: #FFFFFF !important;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(142, 36, 170, 0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF4FE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8D2F5;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D7BDE2;
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col min-h-screen">
+
+    <!-- ВЕРХНЯЯ ИНФОРМАЦИОННАЯ ПАНЕЛЬ -->
+    <div class="bg-brand-plum text-white text-xs md:text-sm py-2 px-4 shadow-inner">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex flex-wrap justify-center md:justify-start items-center gap-4">
+                <span><i class="fa-solid fa-location-dot text-brand-accent mr-1"></i> Курчатов қ., Тәуелсіздік көшесі 10</span>
+                <span class="hidden lg:inline">|</span>
+                <span class="hidden lg:inline"><i class="fa-solid fa-clock text-brand-accent mr-1"></i> Дүйсенбі-Жұма: 8:00 - 18:30</span>
+            </div>
+            <!-- Индикатор подключения к базе данных -->
+            <div class="flex items-center gap-3">
+                <span id="db-status-badge" class="bg-yellow-500/20 text-yellow-300 text-[10px] px-2.5 py-0.5 rounded-full border border-yellow-400/50 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse"></span> Подключение...
+                </span>
+                <a href="tel:+77225133456" class="hover:text-brand-accent transition duration-300 font-semibold"><i class="fa-solid fa-phone text-brand-accent mr-1"></i> +7 (72251) 3-34-56</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ШАПКА ШКОЛЫ -->
+    <header class="bg-white border-b-4 border-brand-accent py-4 px-6 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-5 w-full md:w-auto">
+                <div class="relative group flex-shrink-0">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-accent to-brand-purple rounded-full blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+                    <img class="relative w-20 h-20 md:w-24 md:h-24 object-contain rounded-full border-2 border-brand-purple bg-white shadow-md" 
+                         src="WhatsApp Image 2026-06-01 at 13.46.48.jpeg" 
+                         alt="Эмблема школы №2">
+                </div>
+                <div>
+                    <h1 class="text-brand-plum text-base md:text-xl font-extrabold tracking-wide uppercase leading-tight max-w-2xl">
+                        «№2 жалпы білім беретін орта мектебі» КММ
+                    </h1>
+                    <p class="text-brand-purple font-semibold text-xs md:text-sm mt-1">
+                        Абай облысы білім басқармасының Курчатов қаласы білім бөлімінің
+                    </p>
+                    <div class="flex items-center gap-2 mt-1.5">
+                        <span class="bg-brand-lavender text-brand-plum font-bold text-[10px] px-2.5 py-0.5 rounded-full border border-brand-purple">
+                            Негізі 1967 жылы қаланған
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки быстрых действий и админ-панели -->
+            <div class="flex flex-wrap gap-2 w-full md:w-auto justify-end">
+                <button id="admin-login-btn" onclick="openAdminLoginModal()" class="bg-gray-100 text-gray-700 hover:bg-brand-lavender hover:text-brand-plum px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition duration-300 border border-gray-200">
+                    <i class="fa-solid fa-lock text-brand-purple"></i> Панель управления
+                </button>
+                <button onclick="switchTab('contacts')" class="bg-brand-plum text-white hover:bg-brand-purple px-4 py-2 rounded-xl text-sm font-semibold shadow-md flex items-center gap-2 transition duration-300">
+                    <i class="fa-solid fa-paper-plane text-brand-accent"></i> Кері байланыс
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- НАВИГАЦИОННАЯ ПАНЕЛЬ -->
+    <nav class="bg-brand-navBg sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto flex overflow-x-auto whitespace-nowrap scrollbar-hide md:justify-center">
+            <button onclick="switchTab('home')" id="tab-home" class="nav-btn px-6 py-4 text-brand-plum font-bold text-sm tracking-wider uppercase border-r border-purple-200 hover:bg-brand-purple hover:text-white transition duration-300 active-tab">
+                Главная
+            </button>
+            <button onclick="switchTab('about')" id="tab-about" class="nav-btn px-6 py-4 text-brand-plum font-bold text-sm tracking-wider uppercase border-r border-purple-200 hover:bg-brand-purple hover:text-white transition duration-300">
+                О школе
+            </button>
+            <button onclick="switchTab('schedule')" id="tab-schedule" class="nav-btn px-6 py-4 text-brand-plum font-bold text-sm tracking-wider uppercase border-r border-purple-200 hover:bg-brand-purple hover:text-white transition duration-300">
+                Расписание
+            </button>
+            <button onclick="switchTab('food')" id="tab-food" class="nav-btn px-6 py-4 text-brand-plum font-bold text-sm tracking-wider uppercase border-r border-purple-200 hover:bg-brand-purple hover:text-white transition duration-300">
+                Школьное питание
+            </button>
+            <button onclick="switchTab('news')" id="tab-news" class="nav-btn px-6 py-4 text-brand-plum font-bold text-sm tracking-wider uppercase border-r border-purple-200 hover:bg-brand-purple hover:text-white transition duration-300">
+                Новости
+            </button>
+            <button onclick="switchTab('contacts')" id="tab-contacts" class="nav-btn px-6 py-4 text-brand-plum font-bold text-sm tracking-wider uppercase hover:bg-brand-purple hover:text-white transition duration-300">
+                Контакты
+            </button>
+        </div>
+    </nav>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ (ИНТЕРАКТИВНЫЕ ВКЛАДКИ) -->
+    <main class="flex-grow">
+
+        <!-- ================= ГЛАВНАЯ СТРАНИЦА ================= -->
+        <div id="view-home" class="view-section transition-opacity duration-300">
+            <!-- HERO РАЗДЕЛ -->
+            <div class="relative bg-gradient-to-r from-brand-plum/95 to-brand-purple/90 overflow-hidden py-16 md:py-24 px-6">
+                <div class="absolute inset-0 z-0 opacity-10 mix-blend-overlay bg-cover bg-center" 
+                     style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200');"></div>
+                <div class="absolute -right-16 -top-16 w-96 h-96 bg-brand-accent rounded-full blur-3xl opacity-20"></div>
+
+                <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+                    <div class="lg:col-span-7 text-white space-y-6">
+                        <span class="inline-block bg-brand-accent text-brand-plum font-bold text-xs uppercase px-3.5 py-1.5 rounded-full tracking-wider shadow-md">
+                            Қош келдіңіздер!
+                        </span>
+                        <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-md">
+                            БІЛІМ ОРДАСЫНА<br>ҚОШ КЕЛДІҢІЗДЕР!
+                        </h2>
+                        <p class="text-lg md:text-xl text-purple-100 max-w-xl font-light">
+                            Болашаққа есік ашатын сапалы білім мен тәрбие. 1967 жылдан бергі жарқын тарих. Біз ертеңгі күннің көшбасшыларын тәрбиелейміз!
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="switchTab('about')" class="bg-brand-accent text-brand-plum hover:bg-opacity-90 font-bold px-8 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 duration-300">
+                                ТОЛЫҚ МӘЛІМЕТ
+                            </button>
+                            <button onclick="switchTab('schedule')" class="bg-white/15 hover:bg-white/25 text-white font-semibold px-8 py-3.5 rounded-xl backdrop-blur-sm border border-white/20 transition duration-300">
+                                Сабақ кестесі
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 relative">
+                        <div class="absolute inset-0 bg-brand-accent rounded-[2.5rem] transform rotate-3 scale-95 opacity-20"></div>
+                        <img class="relative w-full h-[350px] md:h-[400px] object-cover rounded-[2rem] border-4 border-brand-accent shadow-2xl" 
+                             src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=600" 
+                             onerror="this.src='https://placehold.co/600x400/8E24AA/ffffff?text=School+Students'"
+                             alt="Школьники в форме">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ИНФОРМАЦИОННЫЙ БЛОК: НОВОСТИ И ГОРДОСТЬ -->
+            <div class="max-w-7xl mx-auto py-16 px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <div class="lg:col-span-8 space-y-8">
+                        <div class="flex justify-between items-end border-b-2 border-brand-plum pb-4">
+                            <h3 class="text-2xl md:text-3xl font-extrabold text-brand-plum uppercase tracking-wide">
+                                Соңғы жаңалықтар
+                            </h3>
+                            <button onclick="switchTab('news')" class="text-brand-purple hover:text-brand-plum font-bold text-sm transition flex items-center gap-1">
+                                Барлық жаңалықтар <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Сетка новостей на главной -->
+                        <div id="home-news-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Новости подгружаются динамически -->
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4">
+                        <div class="bg-white rounded-3xl p-8 border border-purple-100 shadow-lg relative overflow-hidden h-full">
+                            <div class="absolute -right-8 -top-8 w-24 h-24 bg-brand-purple/10 rounded-full"></div>
+                            
+                            <h3 class="text-xl md:text-2xl font-extrabold text-brand-plum uppercase tracking-wide border-b-2 border-brand-accent pb-4 mb-6 flex items-center gap-2">
+                                <i class="fa-solid fa-trophy text-brand-accent"></i> МАҚТАНЫШЫМЫЗ
+                            </h3>
+
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4 p-3 hover:bg-brand-lavender rounded-2xl transition duration-300">
+                                    <span class="text-3xl">🥇</span>
+                                    <div>
+                                        <h4 class="font-bold text-brand-plum text-sm">Облыстық физика турнирі</h4>
+                                        <p class="text-xs text-gray-500 mt-1">
+                                            10-сынып оқушылары физика-математика бағыты бойынша жүлделі І орын алды.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4 p-3 hover:bg-brand-lavender rounded-2xl transition duration-300">
+                                    <span class="text-3xl">🤖</span>
+                                    <div>
+                                        <h4 class="font-bold text-brand-plum text-sm">Халықаралық робототехника</h4>
+                                        <p class="text-xs text-gray-500 mt-1">
+                                            Техникалық шығармашылық клубы халықаралық жарыста үздік жоба жүлдесін жеңді.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4 p-3 hover:bg-brand-lavender rounded-2xl transition duration-300">
+                                    <span class="text-3xl">🎭</span>
+                                    <div>
+                                        <h4 class="font-bold text-brand-plum text-sm">Өнер Фестивалі 2026</h4>
+                                        <p class="text-xs text-gray-500 mt-1">
+                                            Мектеп хоры облыстық «Жас дарын» байқауында Бас жүлде иегері атанды.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 bg-brand-plum text-white p-5 rounded-2xl space-y-3">
+                                <h4 class="font-bold text-sm text-brand-accent uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-exclamation"></i> Ата-аналар назарына
+                                </h4>
+                                <p class="text-xs text-purple-100 leading-relaxed">
+                                    Жаңа оқу жылына 1-сыныпқа құжаттар қабылдау eGov.kz порталында сәуір айынан басталды. Толығырақ мәлімет алу үшін «Контакты» бөліміне хабарласыңыз.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= О ШКОЛЕ ================= -->
+        <div id="view-about" class="view-section hidden transition-opacity duration-300 max-w-7xl mx-auto py-12 px-6">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-plum tracking-wide border-b-2 border-brand-accent pb-4 mb-10 text-center uppercase">
+                Мектеп туралы / О школе
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+                <div class="lg:col-span-8 bg-white p-8 rounded-3xl border border-purple-100 shadow-md flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-2">
+                            <span class="h-1 w-8 bg-brand-accent rounded"></span>
+                            <span class="text-xs font-bold text-brand-purple tracking-widest uppercase">Послание руководства</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-brand-plum leading-tight">
+                            Добро пожаловать в дом знаний и созидания!
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed text-base">
+                            «КГУ «Общеобразовательная школа №2 города Курчатова» — это не просто учебное заведение. С 1967 года мы формируем новое поколение граждан Казахстана, основанное на ценностях уважения, упорного труда и инноваций. 
+                        </p>
+                        <p class="text-gray-600 leading-relaxed text-base">
+                            Наша миссия — раскрыть потенциал каждого ученика, дать ему прочную научную и моральную основу для больших побед в будущем. Мы гордимся современными лабораториями, сильным преподавательским составом и активной поддержкой родителей.»
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-purple-100 flex items-center gap-4">
+                        <div class="w-16 h-16 bg-brand-plum text-brand-accent rounded-full flex items-center justify-center font-bold text-xl shadow-md border-2 border-brand-accent">
+                            👩‍🏫
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-plum text-lg">Пронина Вера Валентиновна</h4>
+                            <p class="text-xs text-brand-purple font-medium">КММ директоры / Директор школы №2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 bg-brand-plum text-white p-8 rounded-3xl flex flex-col justify-between shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-white/5 rounded-full"></div>
+                    <h3 class="font-extrabold text-xl text-brand-accent tracking-wide uppercase border-b border-white/20 pb-4 mb-6">
+                        Мектеп сандарда
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="text-4xl font-extrabold text-brand-accent">1967</div>
+                            <div class="text-sm text-purple-100 mt-1">Құрылған жылы / Год основания</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-extrabold text-brand-accent">520+</div>
+                            <div class="text-sm text-purple-100 mt-1">Оқушылар саны / Учеников</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-extrabold text-brand-accent">48+</div>
+                            <div class="text-sm text-purple-100 mt-1">Білікті ұстаздар / Педагогов</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ИНТЕРАКТИВНОЕ ОБЪЯСНЕНИЕ СИМВОЛИКИ -->
+            <div class="mt-16 bg-white rounded-3xl p-8 border border-purple-100 shadow-md">
+                <h3 class="text-xl md:text-2xl font-bold text-brand-plum text-center mb-8 uppercase tracking-wide">
+                    Рәміздеріміз бен эмблемамыз / Символика школы
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 flex justify-center">
+                        <img class="w-48 h-48 md:w-56 md:h-56 object-contain rounded-full border-4 border-brand-accent p-1 shadow-lg" 
+                             src="WhatsApp Image 2026-06-01 at 13.46.48.jpeg" 
+                             alt="Логотип школы №2">
+                    </div>
+                    <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-brand-lavender/50 p-5 rounded-2xl border border-purple-100">
+                            <h4 class="font-bold text-brand-plum text-base flex items-center gap-2">
+                                <span class="bg-brand-accent text-brand-plum rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span>
+                                Ұлттық ою-өрнек
+                            </h4>
+                            <p class="text-xs text-gray-600 mt-2">
+                                Ою-өрнек ұлттық мәдениет пен салт-дәстүрді ардақтауды, ұрпақтар сабақтастығы мен Отанға деген сүйіспеншілікті білдіреді.
+                            </p>
+                        </div>
+                        <div class="bg-brand-lavender/50 p-5 rounded-2xl border border-purple-100">
+                            <h4 class="font-bold text-brand-plum text-base flex items-center gap-2">
+                                <span class="bg-brand-accent text-brand-plum rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span>
+                                Ашық кітап пен қауырсын
+                            </h4>
+                            <p class="text-xs text-gray-600 mt-2">
+                                Оқушылардың шексіз білім алуға, ғылым мен шығармашылық биіктерді бағындыруға деген ұмтылысын сипаттайтын басты белгі.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= РАСПИСАНИЕ ================= -->
+        <div id="view-schedule" class="view-section hidden transition-opacity duration-300 max-w-7xl mx-auto py-12 px-6">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-plum tracking-wide border-b-2 border-brand-accent pb-4 mb-10 text-center uppercase">
+                Сабақ және қоңырау кестесі
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- РАСПИСАНИЕ ЗВОНКОВ -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="text-xl font-extrabold text-brand-plum uppercase tracking-wider flex items-center gap-2 border-b border-purple-100 pb-3">
+                        <i class="fa-solid fa-bell text-brand-accent animate-bounce"></i> Қоңырау кестесі
+                    </h3>
+                    
+                    <div class="flex bg-brand-navBg p-1.5 rounded-2xl">
+                        <button onclick="toggleShift(1)" id="shift-1-btn" class="flex-1 text-center py-2 rounded-xl text-sm font-bold bg-brand-purple text-white transition duration-300">
+                            I Смена (08:00 - 13:15)
+                        </button>
+                        <button onclick="toggleShift(2)" id="shift-2-btn" class="flex-1 text-center py-2 rounded-xl text-sm font-semibold text-brand-plum hover:bg-white/40 transition duration-300">
+                            II Смена (13:30 - 18:35)
+                        </button>
+                    </div>
+
+                    <!-- Таблицы звонков (статичные для референса) -->
+                    <div id="shift-1-table" class="bg-white rounded-3xl border border-purple-100 p-6 shadow-md">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="text-left text-brand-purple border-b border-purple-50">
+                                    <th class="pb-3 font-extrabold">Урок / Сабақ</th>
+                                    <th class="pb-3 font-extrabold">Уақыты</th>
+                                    <th class="pb-3 font-extrabold">Үзіліс</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-purple-50 text-gray-700">
+                                <tr><td class="py-3 font-bold text-brand-plum">1 сабақ</td><td class="py-3">08:00 - 08:45</td><td class="py-3 text-xs text-brand-accent font-semibold">5 мин</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">2 сабақ</td><td class="py-3">08:50 - 09:35</td><td class="py-3 text-xs text-brand-accent font-semibold">10 мин</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">3 сабақ</td><td class="py-3">09:45 - 10:30</td><td class="py-3 text-xs text-brand-accent font-semibold">15 мин (Тамақтану)</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">4 сабақ</td><td class="py-3">10:45 - 11:30</td><td class="py-3 text-xs text-brand-accent font-semibold">10 мин</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">5 сабақ</td><td class="py-3">11:40 - 12:25</td><td class="py-3 text-xs text-brand-accent font-semibold">5 мин</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">6 сабақ</td><td class="py-3">12:30 - 13:15</td><td class="py-3 text-xs text-brand-purple font-semibold">Аяқталуы</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="shift-2-table" class="bg-white rounded-3xl border border-purple-100 p-6 shadow-md hidden">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="text-left text-brand-purple border-b border-purple-50">
+                                    <th class="pb-3 font-extrabold">Урок / Сабақ</th>
+                                    <th class="pb-3 font-extrabold">Уақыты</th>
+                                    <th class="pb-3 font-extrabold">Үзіліс</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-purple-50 text-gray-700">
+                                <tr><td class="py-3 font-bold text-brand-plum">1 сабақ</td><td class="py-3">13:30 - 14:15</td><td class="py-3 text-xs text-brand-accent font-semibold">5 мин</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">2 сабақ</td><td class="py-3">14:20 - 15:05</td><td class="py-3 text-xs text-brand-accent font-semibold">10 min</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">3 сабақ</td><td class="py-3">15:15 - 16:00</td><td class="py-3 text-xs text-brand-accent font-semibold">15 мин (Тамақтану)</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">4 сабақ</td><td class="py-3">16:15 - 17:00</td><td class="py-3 text-xs text-brand-accent font-semibold">10 мин</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">5 сабақ</td><td class="py-3">17:10 - 17:55</td><td class="py-3 text-xs text-brand-accent font-semibold">5 мин</td></tr>
+                                <tr><td class="py-3 font-bold text-brand-plum">6 сабақ</td><td class="py-3">18:00 - 18:45</td><td class="py-3 text-xs text-brand-purple font-semibold">Аяқталуы</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ИНТЕРАКТИВНОЕ РАСПИСАНИЕ УРОКОВ -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="flex justify-between items-center border-b border-purple-100 pb-3">
+                        <h3 class="text-xl font-extrabold text-brand-plum uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-week text-brand-accent"></i> Сабақ кестесі
+                        </h3>
+                        <button id="edit-schedule-btn" onclick="openScheduleEditor()" class="hidden bg-brand-accent text-brand-plum px-3 py-1 rounded-xl text-xs font-bold hover:scale-105 transition">
+                            <i class="fa-solid fa-pen-to-square"></i> Редактировать расписание
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl border border-purple-100 shadow-md space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Сынып / Класс</label>
+                                <select id="schedule-class-select" onchange="updateScheduleDisplay()" class="w-full bg-brand-lavender border border-purple-200 text-brand-plum rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-accent focus:outline-none font-semibold">
+                                    <option value="5a">5 "А" Класс (Смена 1)</option>
+                                    <option value="7b">7 "Б" Класс (Смена 2)</option>
+                                    <option value="11a">11 "А" Класс (Смена 1)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Күн / День недели</label>
+                                <select id="schedule-day-select" onchange="updateScheduleDisplay()" class="w-full bg-brand-lavender border border-purple-200 text-brand-plum rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-accent focus:outline-none font-semibold">
+                                    <option value="mon">Дүйсенбі / Понедельник</option>
+                                    <option value="tue">Сейсенбі / Вторник</option>
+                                    <option value="wed">Сәрсенбі / Среда</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Контейнер вывода уроков -->
+                        <div class="bg-brand-lavender/30 rounded-2xl p-4 border border-purple-100 space-y-3" id="schedule-display-box">
+                            <!-- Заполняется по JS из Firebase/Симуляции -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ШКОЛЬНОЕ ПИТАНИЕ ================= -->
+        <div id="view-food" class="view-section hidden transition-opacity duration-300 max-w-7xl mx-auto py-12 px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center border-b-2 border-brand-accent pb-4 mb-10 gap-4">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-plum tracking-wide uppercase">
+                    Школьное питание / Мектеп тағамы
+                </h2>
+                <button id="edit-food-btn" onclick="openFoodEditor()" class="hidden bg-brand-accent text-brand-plum px-4 py-2 rounded-xl text-sm font-bold hover:scale-105 transition">
+                    <i class="fa-solid fa-utensils"></i> Редактировать меню
+                </button>
+            </div>
+
+            <!-- Информационные блоки -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-3xl border border-purple-100 shadow-md flex items-start gap-4">
+                    <span class="text-4xl">🍎</span>
+                    <div>
+                        <h4 class="font-extrabold text-brand-plum text-sm">Ыстық тамақ / Горячее питание</h4>
+                        <p class="text-xs text-gray-500 mt-2">Мектепте барлық талаптарға сай ыстық тамақ ұйымдастырылған. Күнделікті мәзір бекітілген нормативтерге сәйкес дайындалады.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-purple-100 shadow-md flex items-start gap-4">
+                    <span class="text-4xl">🆓</span>
+                    <div>
+                        <h4 class="font-extrabold text-brand-plum text-sm">Тегін тамақтандыру / Льготы</h4>
+                        <p class="text-xs text-gray-500 mt-2">1-4 сынып оқушылары мен әлеуметтік қорғалатын санаттағы балалар толықтай тегін ыстық тамақпен қамтамасыз етілген.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-purple-100 shadow-md flex items-start gap-4">
+                    <span class="text-4xl">🛡️</span>
+                    <div>
+                        <h4 class="font-extrabold text-brand-plum text-sm">Бракераж комиссиясы / Контроль</h4>
+                        <p class="text-xs text-gray-500 mt-2">Тағам сапасын бақылау мақсатында ата-аналар мен мектеп әкімшілігінен құралған тұрақты комиссия жұмыс іштеді.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Интерактивное школьное меню по дням недели -->
+            <div class="bg-white rounded-3xl border border-purple-100 p-8 shadow-lg mb-12">
+                <div class="flex flex-col lg:flex-row justify-between items-center border-b border-purple-100 pb-4 mb-6 gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-plum uppercase tracking-wide">
+                            Апталық мәзір / Меню на неделю
+                        </h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFoodDay('mon')" id="food-day-mon" class="food-day-btn bg-brand-purple text-white text-xs font-bold px-4 py-2 rounded-xl shadow transition">Дүйсенбі</button>
+                        <button onclick="toggleFoodDay('tue')" id="food-day-tue" class="food-day-btn bg-brand-lavender text-brand-plum text-xs font-semibold px-4 py-2 rounded-xl transition">Сейсенбі</button>
+                        <button onclick="toggleFoodDay('wed')" id="food-day-wed" class="food-day-btn bg-brand-lavender text-brand-plum text-xs font-semibold px-4 py-2 rounded-xl transition">Сәрсенбі</button>
+                        <button onclick="toggleFoodDay('thu')" id="food-day-thu" class="food-day-btn bg-brand-lavender text-brand-plum text-xs font-semibold px-4 py-2 rounded-xl transition">Бейсенбі</button>
+                        <button onclick="toggleFoodDay('fri')" id="food-day-fri" class="food-day-btn bg-brand-lavender text-brand-plum text-xs font-semibold px-4 py-2 rounded-xl transition">Жұма</button>
+                    </div>
+                </div>
+
+                <!-- Контейнеры вывода меню -->
+                <div id="food-menus-holder" class="space-y-4">
+                    <!-- Будет наполнено через JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= НОВОСТИ ШКОЛЫ ================= -->
+        <div id="view-news" class="view-section hidden transition-opacity duration-300 max-w-7xl mx-auto py-12 px-6">
+            <div class="flex justify-between items-center border-b-2 border-brand-accent pb-4 mb-10">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-plum tracking-wide uppercase">
+                    Новости и события / Жаңалықтар
+                </h2>
+                <button id="add-news-btn" onclick="openNewsAddModal()" class="hidden bg-brand-accent text-brand-plum px-4 py-2 rounded-xl text-sm font-bold hover:scale-105 transition flex items-center gap-1">
+                    <i class="fa-solid fa-plus"></i> Қосу / Добавить новость
+                </button>
+            </div>
+
+            <!-- Сетка архива новостей -->
+            <div id="news-archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Новости загружаются по JS -->
+            </div>
+        </div>
+
+        <!-- ================= КОНТАКТЫ ================= -->
+        <div id="view-contacts" class="view-section hidden transition-opacity duration-300 max-w-7xl mx-auto py-12 px-6">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-plum tracking-wide border-b-2 border-brand-accent pb-4 mb-10 text-center uppercase">
+                Байланыс және Кері байланыс
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-7 bg-white p-8 rounded-3xl border border-purple-100 shadow-md">
+                    <h3 class="text-xl font-bold text-brand-plum mb-6 uppercase tracking-wider border-b border-purple-100 pb-3">
+                        Тікелей хат жазу / Письмо директору
+                    </h3>
+                    <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Аты-жөніңіз / Ваше Имя</label>
+                                <input required id="feedback-name" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-purple focus:outline-none font-semibold" 
+                                       type="text" 
+                                       placeholder="Иван Иванов">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Email</label>
+                                <input required id="feedback-email" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-purple focus:outline-none font-semibold" 
+                                       type="email" 
+                                       placeholder="ivan@mail.ru">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Тақырыбы / Тема сообщения</label>
+                            <input required id="feedback-subject" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-purple focus:outline-none font-semibold" 
+                                   type="text" 
+                                   placeholder="Оқулықтар / Құжат қабылдау...">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Мәтіні / Текст обращения</label>
+                            <textarea required id="feedback-message" rows="4" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-3 text-sm focus:ring-2 focus:ring-brand-purple focus:outline-none font-semibold" 
+                                      placeholder="Өз хабарламаңызды толығырақ жазыңыз..."></textarea>
+                        </div>
+                        <button type="submit" class="bg-brand-plum text-white hover:bg-brand-purple font-bold w-full py-3 rounded-xl shadow-lg transition duration-300">
+                            ХАТТЫ ЖІБЕРУ / ОТПРАВИТЬ ОБРАЩЕНИЕ
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-brand-plum text-white p-8 rounded-3xl shadow-lg">
+                        <h3 class="text-xl font-bold text-brand-accent mb-6 uppercase tracking-wider border-b border-white/20 pb-3">
+                            Реквизиттер / Реквизиты
+                        </h3>
+                        <div class="space-y-4 text-sm text-purple-100">
+                            <p><strong class="text-brand-accent block text-xs uppercase tracking-wider">Ресми мекенжай / Адрес:</strong> 070003, Абай облысы, г. Курчатов, Тәуелсіздік көшесі 10</p>
+                            <p><strong class="text-brand-accent block text-xs uppercase tracking-wider">Приемная Директора:</strong> +7 (72251) 3-34-56</p>
+                            <p><strong class="text-brand-accent block text-xs uppercase tracking-wider">Электрондық пошта:</strong> sosh2_kurchatov@mail.ru</p>
+                            <p><strong class="text-brand-accent block text-xs uppercase tracking-wider">БИН / БИН учреждения:</strong> 120485903940</p>
+                        </div>
+                    </div>
+
+                    <div class="relative rounded-3xl overflow-hidden h-64 border border-purple-100 shadow-md">
+                        <div class="absolute inset-0 bg-brand-lavender/40 flex flex-col items-center justify-center p-6 text-center text-brand-plum space-y-3">
+                            <i class="fa-solid fa-map-location-dot text-4xl text-brand-accent animate-pulse"></i>
+                            <h4 class="font-extrabold text-sm">Интерактивная карта проезда</h4>
+                            <p class="text-xs text-gray-500 max-w-xs leading-relaxed">
+                                КММ «№2 жалпы білім беретін орта мектебі» Тәуелсіздік көшесінде орналасқан.
+                            </p>
+                            <a href="https://maps.google.com" target="_blank" class="bg-brand-purple text-white px-4 py-2 rounded-xl text-xs font-bold shadow-md hover:bg-brand-plum transition duration-300">
+                                Google Картада ашу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ПОДВАЛ ШКОЛЫ -->
+    <footer class="bg-brand-plum text-white border-t-4 border-brand-accent py-12 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b border-white/10 pb-10">
+            <div class="md:col-span-6 flex items-center gap-5">
+                <img class="w-16 h-16 object-contain rounded-full border border-brand-accent bg-white p-0.5" 
+                     src="WhatsApp Image 2026-06-01 at 13.46.48.jpeg" 
+                     alt="Логотип школы №2">
+                <div>
+                    <h4 class="font-extrabold text-brand-accent uppercase tracking-wider text-sm md:text-base">
+                        «№2 жалпы білім беретін орта мектебі» КММ
+                    </h4>
+                    <p class="text-xs text-purple-200 mt-1">
+                        Абай облысы білім басқармасының Курчатов қаласы білім бөлімінің
+                    </p>
+                </div>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col md:items-end gap-4 text-sm">
+                <div class="flex gap-4">
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-accent hover:text-brand-plum flex items-center justify-center text-lg transition duration-300"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-accent hover:text-brand-plum flex items-center justify-center text-lg transition duration-300"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-accent hover:text-brand-plum flex items-center justify-center text-lg transition duration-300"><i class="fa-brands fa-telegram"></i></a>
+                </div>
+                <p class="text-xs text-purple-300">
+                    Байланыс телефоны: +7 (72251) 3-34-56 | Почта: sosh2_kurchatov@mail.ru
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center pt-8 text-xs text-purple-300 gap-4">
+            <p>© 2026 «№2 жалпы білім беретін орта мектебі» КММ. Барлық құқықтар қорғалған.</p>
+        </div>
+    </footer>
+
+    <!-- ================= МОДАЛЬНЫЕ ОКНА И ДИАЛОГИ ================= -->
+    
+    <!-- МОДАЛЬНОЕ ОКНО: АВТОРИЗАЦИЯ АДМИНИСТРАТОРА -->
+    <div id="admin-login-modal" class="fixed inset-0 z-[1000] bg-black/60 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 border-2 border-brand-purple">
+            <div class="w-12 h-12 bg-purple-100 text-brand-purple rounded-full flex items-center justify-center text-xl mx-auto">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="text-lg font-bold text-brand-plum">Панель управления</h3>
+            <p class="text-xs text-gray-500">Введите пароль администратора для активации режима редактирования новостей, расписания и питания.</p>
+            <div>
+                <input type="password" id="admin-password-input" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple text-center font-bold" placeholder="Пароль администратора">
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeAdminLoginModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 rounded-xl text-xs transition">
+                    Отмена
+                </button>
+                <button onclick="handleAdminLogin()" class="flex-1 bg-brand-purple hover:bg-brand-plum text-white font-bold py-2.5 rounded-xl text-xs transition">
+                    Войти
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ДОБАВЛЕНИЕ/РЕДАКТИРОВАНИЕ НОВОСТИ -->
+    <div id="news-editor-modal" class="fixed inset-0 z-[1000] bg-black/60 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 border-2 border-brand-purple overflow-y-auto max-h-[90vh]">
+            <h3 id="news-editor-title" class="text-lg font-bold text-brand-plum border-b border-purple-100 pb-2">Добавить новость</h3>
+            <form id="news-editor-form" onsubmit="saveNews(event)" class="space-y-3">
+                <input type="hidden" id="news-edit-id">
+                <div>
+                    <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Заголовок (KZ / RU)</label>
+                    <input required id="news-editor-headline" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-2.5 text-sm focus:outline-none" type="text" placeholder="ОБЛЫСТЫҚ ОЛИМПИАДАДАҒЫ ЖЕҢІС">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Категория</label>
+                    <select id="news-editor-cat" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-2.5 text-sm focus:outline-none">
+                        <option value="Олимпиада">Олимпиада</option>
+                        <option value="STEM">STEM</option>
+                        <option value="Мәдениет">Мәдениет</option>
+                        <option value="Жалпы">Жалпы</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Дата</label>
+                    <input required id="news-editor-date" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-2.5 text-sm focus:outline-none" type="text" placeholder="29 мамыр 2026">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Ссылка на картинку (или оставьте пустой для шаблона)</label>
+                    <input id="news-editor-image" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-2.5 text-sm focus:outline-none" type="text" placeholder="https://images.unsplash.com/...">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-brand-purple uppercase mb-1">Текст новости</label>
+                    <textarea required id="news-editor-body" rows="4" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-2.5 text-sm focus:outline-none" placeholder="Біздің мектеп оқушылары..."></textarea>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeNewsEditorModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 rounded-xl text-xs transition">
+                        Отмена
+                    </button>
+                    <button type="submit" class="flex-1 bg-brand-purple hover:bg-brand-plum text-white font-bold py-2.5 rounded-xl text-xs transition">
+                        Сохранить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: РЕДАКТОР ШКОЛЬНОГО ПИТАНИЯ -->
+    <div id="food-editor-modal" class="fixed inset-0 z-[1000] bg-black/60 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 border-2 border-brand-purple overflow-y-auto max-h-[90vh]">
+            <h3 class="text-lg font-bold text-brand-plum border-b border-purple-100 pb-2">Редактировать меню</h3>
+            <div class="grid grid-cols-5 gap-1 bg-brand-navBg p-1 rounded-xl mb-3 text-center text-xs">
+                <button onclick="changeEditorFoodDay('mon')" id="ed-fd-mon" class="py-1.5 rounded-lg bg-brand-purple text-white font-bold">Пн</button>
+                <button onclick="changeEditorFoodDay('tue')" id="ed-fd-tue" class="py-1.5 rounded-lg text-brand-plum">Вт</button>
+                <button onclick="changeEditorFoodDay('wed')" id="ed-fd-wed" class="py-1.5 rounded-lg text-brand-plum">Ср</button>
+                <button onclick="changeEditorFoodDay('thu')" id="ed-fd-thu" class="py-1.5 rounded-lg text-brand-plum">Чт</button>
+                <button onclick="changeEditorFoodDay('fri')" id="ed-fd-fri" class="py-1.5 rounded-lg text-brand-plum">Пт</button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <h4 class="text-xs font-bold text-brand-purple uppercase mb-1">Завтрак / Таңғы ас (1-4 сынып)</h4>
+                    <p class="text-[10px] text-gray-500 mb-1">Формат: Название блюда [запятая] граммовка. Каждая строка — новое блюдо.</p>
+                    <textarea id="food-edit-breakfast" rows="3" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-2.5 text-xs focus:outline-none font-mono"></textarea>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold text-brand-purple uppercase mb-1">Обед / Түскі ас (5-11 сынып)</h4>
+                    <p class="text-[10px] text-gray-500 mb-1">Каждая строка — новое блюдо в формате "Наименование, Вес".</p>
+                    <textarea id="food-edit-lunch" rows="4" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-2.5 text-xs focus:outline-none font-mono"></textarea>
+                </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-purple-100">
+                <button onclick="closeFoodEditor()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 rounded-xl text-xs transition">
+                    Отмена
+                </button>
+                <button onclick="saveFoodChanges()" class="flex-1 bg-brand-purple hover:bg-brand-plum text-white font-bold py-2.5 rounded-xl text-xs transition">
+                    Сохранить день
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: РЕДАКТОР РАСПИСАНИЯ -->
+    <div id="schedule-editor-modal" class="fixed inset-0 z-[1000] bg-black/60 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 border-2 border-brand-purple overflow-y-auto max-h-[90vh]">
+            <h3 class="text-lg font-bold text-brand-plum border-b border-purple-100 pb-2">Редактировать расписание уроков</h3>
+            <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                        <label class="block font-bold text-brand-purple uppercase mb-1">Класс</label>
+                        <select id="sched-ed-class" onchange="loadEditorSchedule()" class="w-full bg-brand-lavender border border-purple-200 rounded-lg p-2 font-bold text-brand-plum">
+                            <option value="5a">5 "А" Класс</option>
+                            <option value="7b">7 "Б" Класс</option>
+                            <option value="11a">11 "А" Класс</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-brand-purple uppercase mb-1">День недели</label>
+                        <select id="sched-ed-day" onchange="loadEditorSchedule()" class="w-full bg-brand-lavender border border-purple-200 rounded-lg p-2 font-bold text-brand-plum">
+                            <option value="mon">Дүйсенбі / Пн</option>
+                            <option value="tue">Сейсенбі / Вт</option>
+                            <option value="wed">Сәрсенбі / Ср</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="border-t border-purple-100 pt-3">
+                    <p class="text-[10px] text-gray-500 mb-2">Формат ввода уроков (по одному уроку на строку):<br><span class="font-mono text-purple-700">Время | Название предмета | Кабинет (Учитель)</span></p>
+                    <textarea id="sched-ed-textarea" rows="8" class="w-full bg-brand-lavender/30 border border-purple-200 text-brand-plum rounded-xl p-2.5 text-xs focus:outline-none font-mono" placeholder="08:00 - 08:45 | Математика | Каб. 312 (Жунусова Г.С.)"></textarea>
+                </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-purple-100">
+                <button onclick="closeScheduleEditor()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 rounded-xl text-xs transition">
+                    Отмена
+                </button>
+                <button onclick="saveScheduleChanges()" class="flex-1 bg-brand-purple hover:bg-brand-plum text-white font-bold py-2.5 rounded-xl text-xs transition">
+                    Сохранить расписание
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ДИАЛОГОВОЕ ОКНО: ОПЕРАЦИЯ УСПЕШНА (ЗАМЕНА ALERT) -->
+    <div id="alert-modal" class="fixed inset-0 z-[2000] bg-black/60 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4 border-2 border-brand-purple">
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-xl font-bold text-brand-plum">Жіберілді! / Отправлено!</h3>
+            <p id="alert-modal-text" class="text-sm text-gray-500"></p>
+            <button onclick="closeAlertModal()" class="bg-brand-purple hover:bg-brand-plum text-white font-bold px-6 py-2 rounded-xl text-sm transition w-full">
+                Жабу / Закрыть
+            </button>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ДЕТАЛИЗАЦИИ НОВОСТИ -->
+    <div id="news-modal" class="fixed inset-0 z-[1000] bg-black/70 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-8 relative overflow-y-auto max-h-[90vh] border-2 border-brand-purple">
+            <button onclick="closeNewsModal()" class="absolute top-4 right-4 text-brand-plum text-2xl hover:text-brand-purple transition"><i class="fa-solid fa-circle-xmark"></i></button>
+            <div id="news-modal-content" class="space-y-4">
+                <!-- Динамическое наполнение -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДКЛЮЧЕНИЕ ОБЛАЧНОЙ СИСТЕМЫ И ПАКЕТОВ FIREBASE (11.6.1) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Симуляционные резервные данные (база данных на случай запуска локально)
+        const localDB = {
+            news: [
+                {
+                    id: "olymp",
+                    category: "Олимпиада",
+                    date: "29 мамыр 2026",
+                    title: "ОБЛЫСТЫҚ ОЛИМПИАДАДАҒЫ ЖЕҢІС",
+                    text: "Біздің мектеп оқушылары Абай облысында өткен пәндік олимпиадада жүлделі орындарға ие болды. Жас дарындарымызды мақтан тұтамыз!",
+                    image: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=600"
+                },
+                {
+                    id: "stem",
+                    category: "STEM",
+                    date: "24 мамыр 2026",
+                    title: "РОБОТОТЕХНИКА СЫНЫБЫНЫҢ ЖАҢАРУЫ",
+                    text: "Мектебімізде жаңа заманауи робототехника және 3D модельдеу бөлмесі ашылды. Оқушылар Arduino мен LEGO негиздерин үйренуде.",
+                    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=600"
+                }
+            ],
+            schedule: {
+                '5a': {
+                    'mon': [
+                        { time: '08:00 - 08:45', subj: 'Қазақ тілі', room: 'Каб. 204 (Муканова А.Е.)' },
+                        { time: '08:50 - 09:35', subj: 'Математика', room: 'Каб. 312 (Жунусова Г.С.)' },
+                        { time: '09:45 - 10:30', subj: 'Жаратылыстану', room: 'Каб. 108 (Петрова С.В.)' }
+                    ],
+                    'tue': [
+                        { time: '08:00 - 08:45', subj: 'Қазақстан тарихы', room: 'Каб. 301 (Каримов Б.А.)' },
+                        { time: '08:50 - 09:35', subj: 'Ағылшын тілі', room: 'Каб. 105' }
+                    ],
+                    'wed': [
+                        { time: '08:00 - 08:45', subj: 'Музыка', room: 'Актовый зал' }
+                    ]
+                },
+                '7b': {
+                    'mon': [{ time: '13:30 - 14:15', subj: 'Физика', room: 'Каб. 104' }],
+                    'tue': [{ time: '13:30 - 14:15', subj: 'Биология', room: 'Каб. 102' }],
+                    'wed': [{ time: '13:30 - 14:15', subj: 'Химия', room: 'Лаборатория' }]
+                },
+                '11a': {
+                    'mon': [{ time: '08:00 - 08:45', subj: 'Алгебра', room: 'Каб. 310' }],
+                    'tue': [{ time: '08:00 - 08:45', subj: 'Орыс тілі', room: 'Каб. 215' }],
+                    'wed': [{ time: '08:00 - 08:45', subj: 'Физика', room: 'Лаборатория' }]
+                }
+            },
+            food: {
+                'mon': {
+                    breakfast: [
+                        { name: "Сүтті күріш ботқасы (Каша рисовая молочная)", weight: "150г" },
+                        { name: "Бидай наны мен май (Хлеб пшеничный с маслом)", weight: "30/10г" },
+                        { name: "Лимон қосылған шай (Чай с лимоном)", weight: "200г" }
+                    ],
+                    lunch: [
+                        { name: "Свекловиктен жасалған салат (Салат свекольный)", weight: "60г" },
+                        { name: "Вермишель сорпасы (Суп с вермишелью)", weight: "250г" },
+                        { name: "Тауық котлеті мен пюре (Котлета куриная с картофельным пюре)", weight: "90/150г" },
+                        { name: "Кептірілген жемістер компоты (Компот из сухофруктов)", weight: "200г" }
+                    ]
+                },
+                'tue': {
+                    breakfast: [
+                        { name: "Сүзбе запеканкасы (Запеканка творожная)", weight: "140г" },
+                        { name: "Моркв қосылған шай (Чай с молоком)", weight: "200г" }
+                    ],
+                    lunch: [
+                        { name: "Сәбіз салаты (Салат из моркови)", weight: "60г" },
+                        { name: "Палау етпен (Плов из говядины)", weight: "200г" }
+                    ]
+                },
+                'wed': {
+                    breakfast: [
+                        { name: "Сұлы жармасы ботқасы (Каша овсяная)", weight: "150г" }
+                    ],
+                    lunch: [
+                        { name: "Қырыққабат салаты (Салат капустный)", weight: "60г" }
+                    ]
+                },
+                'thu': {
+                    breakfast: [
+                        { name: "Омлет көкөністермен (Омлет)", weight: "120г" }
+                    ],
+                    lunch: [
+                        { name: "Көкөніс сорпасы (Суп овощной)", weight: "250г" }
+                    ]
+                },
+                'fri': {
+                    breakfast: [
+                        { name: "Бидай жармасы ботқасы (Каша пшеничная)", weight: "150г" }
+                    ],
+                    lunch: [
+                        { name: "Венегрет салаты (Винегрет)", weight: "60г" }
+                    ]
+                }
+            }
+        };
+
+        let isCloudActive = false;
+        let db = null;
+        let auth = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-school-osh2-kurchatov';
+        
+        async function startDatabase() {
+            const badge = document.getElementById('db-status-badge');
+            
+            if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                console.warn("Firebase конфигурация не обнаружена. Запущена встроенная СУБД (Simulated Local DB).");
+                setupLocalMockDatabase();
+                badge.className = "bg-purple-500/20 text-purple-200 text-[10px] px-2.5 py-0.5 rounded-full border border-purple-400/50 flex items-center gap-1";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Локальная СУБД`;
+                return;
+            }
+
+            try {
+                const config = JSON.parse(__firebase_config);
+                const app = initializeApp(config);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Обязательная аутентификация перед запросами
+                const token = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+                if (token) {
+                    await signInWithCustomToken(auth, token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                isCloudActive = true;
+                badge.className = "bg-green-500/20 text-green-300 text-[10px] px-2.5 py-0.5 rounded-full border border-green-400/50 flex items-center gap-1";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Облако Firestore`;
+                
+                // Навешиваем слушатели реального времени
+                listenToCloudData();
+
+            } catch (err) {
+                console.error("Ошибка подключения к Firebase:", err);
+                setupLocalMockDatabase();
+                badge.className = "bg-red-500/20 text-red-300 text-[10px] px-2.5 py-0.5 rounded-full border border-red-400/50 flex items-center gap-1";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> Сбой связи / Демо`;
+            }
+        }
+
+        function listenToCloudData() {
+            // 1. Новости
+            const newsRef = collection(db, 'artifacts', appId, 'public', 'data', 'news');
+            onSnapshot(newsRef, (snapshot) => {
+                const cloudNews = [];
+                snapshot.forEach(doc => {
+                    cloudNews.push({ id: doc.id, ...doc.data() });
+                });
+                
+                if (cloudNews.length === 0) {
+                    // Инициализируем демо-данными облако, если оно пустое
+                    localDB.news.forEach(item => {
+                        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'news', item.id), item);
+                    });
+                } else {
+                    localDB.news = cloudNews;
+                    renderNews();
+                }
+            }, (error) => {
+                console.error("News snapshot error:", error);
+            });
+
+            // 2. Расписание
+            const schedRef = doc(db, 'artifacts', appId, 'public', 'data', 'schedule', 'mainDoc');
+            onSnapshot(schedRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    localDB.schedule = snapshot.data();
+                    updateScheduleDisplay();
+                } else {
+                    setDoc(schedRef, localDB.schedule);
+                }
+            }, (error) => {
+                console.error("Schedule snapshot error:", error);
+            });
+
+            // 3. Питание
+            const foodRef = doc(db, 'artifacts', appId, 'public', 'data', 'food', 'mainDoc');
+            onSnapshot(foodRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    localDB.food = snapshot.data();
+                    renderFoodMenu();
+                } else {
+                    setDoc(foodRef, localDB.food);
+                }
+            }, (error) => {
+                console.error("Food snapshot error:", error);
+            });
+        }
+
+        function setupLocalMockDatabase() {
+            // Если мы работаем локально, загружаем данные из памяти и рендерим
+            renderNews();
+            updateScheduleDisplay();
+            renderFoodMenu();
+        }
+
+        // РЕНДЕРИНГ НОВОСТЕЙ
+        function renderNews() {
+            const homeContainer = document.getElementById('home-news-container');
+            const archiveGrid = document.getElementById('news-archive-grid');
+            
+            homeContainer.innerHTML = '';
+            archiveGrid.innerHTML = '';
+
+            // Сортировка по ID или дате в обратном порядке (RULE 2 - Сортировка в JS)
+            const sortedNews = [...localDB.news].reverse();
+
+            sortedNews.forEach((news, idx) => {
+                const imgUrl = news.image || 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=600';
+                
+                // HTML структура карточки новости
+                const cardHTML = `
+                    <div class="bg-white rounded-3xl overflow-hidden border border-purple-100 shadow-md hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
+                        <div>
+                            <div class="relative overflow-hidden h-48">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
+                                     src="${imgUrl}" 
+                                     onerror="this.src='https://placehold.co/600x400/8E24AA/ffffff?text=Osh2+Kurchatov'"
+                                     alt="Иллюстрация">
+                                <span class="absolute top-4 left-4 bg-brand-plum text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                    ${news.category}
+                                </span>
+                                <!-- Кнопки администрирования на карточке новости (видны только админу) -->
+                                <div class="admin-only hidden absolute top-4 right-4 flex gap-1">
+                                    <button onclick="event.stopPropagation(); editNews('${news.id}')" class="bg-blue-600 hover:bg-blue-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow-md">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </button>
+                                    <button onclick="event.stopPropagation(); deleteNews('${news.id}')" class="bg-red-600 hover:bg-red-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-xs shadow-md">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <div class="text-brand-accent font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-calendar-days"></i> ${news.date}
+                                </div>
+                                <h4 class="font-extrabold text-brand-plum group-hover:text-brand-purple transition duration-300 leading-tight font-montserrat">
+                                    ${news.title}
+                                </h4>
+                                <p class="text-sm text-gray-600 line-clamp-3">
+                                    ${news.text}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2">
+                            <button onclick="openNewsDetail('${news.id}')" class="text-brand-plum hover:text-brand-purple font-extrabold text-sm flex items-center gap-1 transition">
+                                Толығырақ / Подробнее <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                // На главную страницу рендерим только первые 2 новости
+                if (idx < 2) {
+                    homeContainer.innerHTML += cardHTML;
+                }
+                
+                // В общий архив рендерим все новости
+                archiveGrid.innerHTML += cardHTML;
+            });
+
+            // Скрываем или показываем админ элементы в зависимости от авторизации
+            applyAdminElementsVisibility();
+        }
+
+        // ФУНКЦИОНАЛ РЕДАКТИРОВАНИЯ И ДОБАВЛЕНИЯ НОВОСТЕЙ
+        window.openNewsAddModal = function() {
+            document.getElementById('news-edit-id').value = '';
+            document.getElementById('news-editor-form').reset();
+            document.getElementById('news-editor-title').innerText = "Добавить новость";
+            document.getElementById('news-editor-modal').classList.remove('hidden');
+        };
+
+        window.closeNewsEditorModal = function() {
+            document.getElementById('news-editor-modal').classList.add('hidden');
+        };
+
+        window.editNews = function(id) {
+            const newsItem = localDB.news.find(item => item.id === id);
+            if (!newsItem) return;
+
+            document.getElementById('news-edit-id').value = newsItem.id;
+            document.getElementById('news-editor-headline').value = newsItem.title;
+            document.getElementById('news-editor-cat').value = newsItem.category;
+            document.getElementById('news-editor-date').value = newsItem.date;
+            document.getElementById('news-editor-image').value = newsItem.image || '';
+            document.getElementById('news-editor-body').value = newsItem.text;
+
+            document.getElementById('news-editor-title').innerText = "Редактировать новость";
+            document.getElementById('news-editor-modal').classList.remove('hidden');
+        };
+
+        window.saveNews = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('news-edit-id').value || crypto.randomUUID();
+            const newsData = {
+                title: document.getElementById('news-editor-headline').value,
+                category: document.getElementById('news-editor-cat').value,
+                date: document.getElementById('news-editor-date').value,
+                image: document.getElementById('news-editor-image').value,
+                text: document.getElementById('news-editor-body').value
+            };
+
+            if (isCloudActive) {
+                // RULE 3 - Перед записью проверяем авторизацию (происходит неявно при инициализации)
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'news', id), newsData);
+            } else {
+                const existingIdx = localDB.news.findIndex(n => n.id === id);
+                if (existingIdx !== -1) {
+                    localDB.news[existingIdx] = { id, ...newsData };
+                } else {
+                    localDB.news.push({ id, ...newsData });
+                }
+                renderNews();
+            }
+
+            closeNewsEditorModal();
+            showAlertModal("Жаңалық сәтті сақталды! / Новость успешно сохранена!");
+        };
+
+        window.deleteNews = async function(id) {
+            if (!confirm("Вы действительно хотите удалить эту новость?")) return;
+
+            if (isCloudActive) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'news', id));
+            } else {
+                localDB.news = localDB.news.filter(n => n.id !== id);
+                renderNews();
+            }
+            showAlertModal("Жаңалық жойылды! / Новость успешно удалена!");
+        };
+
+        // СИСТЕМА УПРАВЛЕНИЯ РАСПИСАНИЕМ
+        window.updateScheduleDisplay = function() {
+            const classVal = document.getElementById('schedule-class-select').value;
+            const dayVal = document.getElementById('schedule-day-select').value;
+            const displayBox = document.getElementById('schedule-display-box');
+
+            displayBox.innerHTML = '';
+
+            const dayLessons = (localDB.schedule[classVal] && localDB.schedule[classVal][dayVal]) || [];
+
+            if (dayLessons.length === 0) {
+                displayBox.innerHTML = `<p class="text-gray-500 text-center py-4">Бұл күнге сабақ жоспарланбаған.</p>`;
+                return;
+            }
+
+            dayLessons.forEach((lesson, index) => {
+                const item = document.createElement('div');
+                item.className = "flex items-center justify-between p-3.5 bg-white rounded-xl shadow-sm border border-purple-100 hover:border-brand-purple transition duration-300";
+                item.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-brand-purple/10 text-brand-purple flex items-center justify-center font-bold text-xs">${index + 1}</span>
+                        <div>
+                            <h4 class="font-bold text-brand-plum text-sm">${lesson.subj}</h4>
+                            <p class="text-[11px] text-gray-500 mt-0.5"><i class="fa-solid fa-location-dot"></i> ${lesson.room}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-brand-lavender text-brand-plum font-semibold px-2.5 py-1 rounded-lg border border-purple-100">${lesson.time}</span>
+                `;
+                displayBox.appendChild(item);
+            });
+        };
+
+        window.openScheduleEditor = function() {
+            loadEditorSchedule();
+            document.getElementById('schedule-editor-modal').classList.remove('hidden');
+        };
+
+        window.closeScheduleEditor = function() {
+            document.getElementById('schedule-editor-modal').classList.add('hidden');
+        };
+
+        window.loadEditorSchedule = function() {
+            const classVal = document.getElementById('sched-ed-class').value;
+            const dayVal = document.getElementById('sched-ed-day').value;
+            const textarea = document.getElementById('sched-ed-textarea');
+
+            const dayLessons = (localDB.schedule[classVal] && localDB.schedule[classVal][dayVal]) || [];
+            
+            textarea.value = dayLessons.map(l => `${l.time} | ${l.subj} | ${l.room}`).join('\n');
+        };
+
+        window.saveScheduleChanges = async function() {
+            const classVal = document.getElementById('sched-ed-class').value;
+            const dayVal = document.getElementById('sched-ed-day').value;
+            const text = document.getElementById('sched-ed-textarea').value;
+
+            const lines = text.split('\n').filter(l => l.trim() !== '');
+            const parsedLessons = lines.map(line => {
+                const parts = line.split('|').map(p => p.trim());
+                return {
+                    time: parts[0] || '08:00 - 08:45',
+                    subj: parts[1] || 'Новый предмет',
+                    room: parts[2] || 'Каб. ---'
+                };
+            });
+
+            if (!localDB.schedule[classVal]) localDB.schedule[classVal] = {};
+            localDB.schedule[classVal][dayVal] = parsedLessons;
+
+            if (isCloudActive) {
+                const schedRef = doc(db, 'artifacts', appId, 'public', 'data', 'schedule', 'mainDoc');
+                await setDoc(schedRef, localDB.schedule);
+            } else {
+                updateScheduleDisplay();
+            }
+
+            closeScheduleEditor();
+            showAlertModal("Сабақ кестесі сәтті жаңартылды! / Расписание успешно обновлено!");
+        };
+
+        // СИСТЕМА УПРАВЛЕНИЯ ПИТАНИЕМ (FOOD CMS)
+        let activeFoodDay = 'mon';
+        let editorFoodDay = 'mon';
+
+        window.renderFoodMenu = function() {
+            const container = document.getElementById('food-menus-holder');
+            container.innerHTML = '';
+
+            const days = ['mon', 'tue', 'wed', 'thu', 'fri'];
+            days.forEach(day => {
+                const isHidden = (day === activeFoodDay) ? "" : "hidden";
+                const menu = localDB.food[day] || { breakfast: [], lunch: [] };
+
+                const breakfastLines = menu.breakfast.map(b => `
+                    <li class="flex justify-between"><span>${b.name}</span> <span class="font-bold">${b.weight}</span></li>
+                `).join('') || `<li>Меню на завтрак не добавлено</li>`;
+
+                const lunchLines = menu.lunch.map(l => `
+                    <li class="flex justify-between"><span>${l.name}</span> <span class="font-bold">${l.weight}</span></li>
+                `).join('') || `<li>Меню на обед не добавлено</li>`;
+
+                container.innerHTML += `
+                    <div id="food-menu-${day}" class="food-menu-block ${isHidden} space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-brand-lavender/30 p-5 rounded-2xl border border-purple-100">
+                                <h4 class="font-bold text-brand-plum border-b border-purple-100 pb-2 mb-3">Таңғы ас / Завтрак (1-4 сынып)</h4>
+                                <ul class="text-xs space-y-2 text-gray-700">
+                                    ${breakfastLines}
+                                </ul>
+                            </div>
+                            <div class="bg-brand-lavender/30 p-5 rounded-2xl border border-purple-100">
+                                <h4 class="font-bold text-brand-plum border-b border-purple-100 pb-2 mb-3">Түскі ас / Обед (5-11 сынып)</h4>
+                                <ul class="text-xs space-y-2 text-gray-700">
+                                    ${lunchLines}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        };
+
+        window.toggleFoodDay = function(dayId) {
+            activeFoodDay = dayId;
+            const buttons = document.querySelectorAll('.food-day-btn');
+            buttons.forEach(btn => {
+                btn.className = "food-day-btn bg-brand-lavender text-brand-plum text-xs font-semibold px-4 py-2 rounded-xl transition";
+            });
+            document.getElementById(`food-day-${dayId}`).className = "food-day-btn bg-brand-purple text-white text-xs font-bold px-4 py-2 rounded-xl shadow transition";
+            renderFoodMenu();
+        };
+
+        window.openFoodEditor = function() {
+            editorFoodDay = activeFoodDay;
+            loadEditorFood();
+            document.getElementById('food-editor-modal').classList.remove('hidden');
+        };
+
+        window.closeFoodEditor = function() {
+            document.getElementById('food-editor-modal').classList.add('hidden');
+        };
+
+        window.changeEditorFoodDay = function(day) {
+            editorFoodDay = day;
+            const days = ['mon', 'tue', 'wed', 'thu', 'fri'];
+            days.forEach(d => {
+                const btn = document.getElementById(`ed-fd-${d}`);
+                if (d === day) {
+                    btn.className = "py-1.5 rounded-lg bg-brand-purple text-white font-bold";
+                } else {
+                    btn.className = "py-1.5 rounded-lg text-brand-plum";
+                }
+            });
+            loadEditorFood();
+        };
+
+        window.loadEditorFood = function() {
+            const menu = localDB.food[editorFoodDay] || { breakfast: [], lunch: [] };
+            document.getElementById('food-edit-breakfast').value = menu.breakfast.map(b => `${b.name}, ${b.weight}`).join('\n');
+            document.getElementById('food-edit-lunch').value = menu.lunch.map(l => `${l.name}, ${l.weight}`).join('\n');
+        };
+
+        window.saveFoodChanges = async function() {
+            const breakfastText = document.getElementById('food-edit-breakfast').value;
+            const lunchText = document.getElementById('food-edit-lunch').value;
+
+            const parseMenu = (text) => {
+                return text.split('\n').filter(l => l.trim() !== '').map(line => {
+                    const idx = line.lastIndexOf(',');
+                    if (idx === -1) return { name: line.trim(), weight: '---' };
+                    return {
+                        name: line.substring(0, idx).trim(),
+                        weight: line.substring(idx + 1).trim()
+                    };
+                });
+            };
+
+            localDB.food[editorFoodDay] = {
+                breakfast: parseMenu(breakfastText),
+                lunch: parseMenu(lunchText)
+            };
+
+            if (isCloudActive) {
+                const foodRef = doc(db, 'artifacts', appId, 'public', 'data', 'food', 'mainDoc');
+                await setDoc(foodRef, localDB.food);
+            } else {
+                renderFoodMenu();
+            }
+
+            closeFoodEditor();
+            showAlertModal("Мәзір сәтті жаңартылды! / Меню питания успешно обновлено!");
+        };
+
+        // СИСТЕМА УПРАВЛЕНИЯ ПРАВАМИ ДОСТУПА (АДМИНИСТРАТИВНЫЙ ВХОД)
+        let isAdminLoggedIn = false;
+
+        window.openAdminLoginModal = function() {
+            if (isAdminLoggedIn) {
+                // Если админ уже вошел, клик по кнопке разлогинивает его
+                isAdminLoggedIn = false;
+                applyAdminElementsVisibility();
+                showAlertModal("Сіз жүйеден шықтыңыз! / Вы успешно вышли из режима редактирования!");
+                return;
+            }
+            document.getElementById('admin-password-input').value = '';
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+        };
+
+        window.closeAdminLoginModal = function() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        };
+
+        window.handleAdminLogin = function() {
+            const pass = document.getElementById('admin-password-input').value;
+            // Простейший встроенный пароль для школы №2
+            if (pass === '1809') {
+                isAdminLoggedIn = true;
+                applyAdminElementsVisibility();
+                closeAdminLoginModal();
+                showAlertModal("Жүйеге қосылдыңыз! / Режим редактирования успешно активирован!");
+            } else {
+                alert("Қате пароль! / Неверный пароль администратора!");
+            }
+        };
+
+        function applyAdminElementsVisibility() {
+            const adminElements = document.querySelectorAll('.admin-only');
+            const loginBtn = document.getElementById('admin-login-btn');
+            const editScheduleBtn = document.getElementById('edit-schedule-btn');
+            const editFoodBtn = document.getElementById('edit-food-btn');
+            const addNewsBtn = document.getElementById('add-news-btn');
+
+            if (isAdminLoggedIn) {
+                adminElements.forEach(el => el.classList.remove('hidden'));
+                loginBtn.innerHTML = `<i class="fa-solid fa-unlock text-green-500"></i> Выйти (Редактор)`;
+                loginBtn.className = "bg-green-100 text-green-800 hover:bg-red-50 hover:text-red-800 px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition duration-300 border border-green-200";
+                
+                if (editScheduleBtn) editScheduleBtn.classList.remove('hidden');
+                if (editFoodBtn) editFoodBtn.classList.remove('hidden');
+                if (addNewsBtn) addNewsBtn.classList.remove('hidden');
+            } else {
+                adminElements.forEach(el => el.classList.add('hidden'));
+                loginBtn.innerHTML = `<i class="fa-solid fa-lock text-brand-purple"></i> Панель управления`;
+                loginBtn.className = "bg-gray-100 text-gray-700 hover:bg-brand-lavender hover:text-brand-plum px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition duration-300 border border-gray-200";
+                
+                if (editScheduleBtn) editScheduleBtn.classList.add('hidden');
+                if (editFoodBtn) editFoodBtn.classList.add('hidden');
+                if (addNewsBtn) addNewsBtn.classList.add('hidden');
+            }
+        }
+
+        // ГЛОБАЛЬНЫЙ МАРШРУТИЗАТОР ТАБОВ (SPA)
+        window.switchTab = function(tabId) {
+            const sections = document.querySelectorAll('.view-section');
+            sections.forEach(sec => {
+                sec.classList.add('hidden');
+                sec.style.opacity = '0';
+            });
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active-tab'));
+
+            const activeSection = document.getElementById(`view-${tabId}`);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+                setTimeout(() => {
+                    activeSection.style.opacity = '1';
+                }, 50);
+            }
+
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('active-tab');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.toggleShift = function(shiftNum) {
+            const s1Btn = document.getElementById('shift-1-btn');
+            const s2Btn = document.getElementById('shift-2-btn');
+            const s1Table = document.getElementById('shift-1-table');
+            const s2Table = document.getElementById('shift-2-table');
+
+            if (shiftNum === 1) {
+                s1Btn.className = "flex-1 text-center py-2 rounded-xl text-sm font-bold bg-brand-purple text-white transition duration-300 shadow";
+                s2Btn.className = "flex-1 text-center py-2 rounded-xl text-sm font-semibold text-brand-plum hover:bg-white/40 transition duration-300";
+                s1Table.classList.remove('hidden');
+                s2Table.classList.add('hidden');
+            } else {
+                s2Btn.className = "flex-1 text-center py-2 rounded-xl text-sm font-bold bg-brand-purple text-white transition duration-300 shadow";
+                s1Btn.className = "flex-1 text-center py-2 rounded-xl text-sm font-semibold text-brand-plum hover:bg-white/40 transition duration-300";
+                s2Table.classList.remove('hidden');
+                s1Table.classList.add('hidden');
+            }
+        };
+
+        // ДЕТАЛИЗАЦИЯ И ПРОСМОТР НОВОСТЕЙ
+        window.openNewsDetail = function(newsId) {
+            const modal = document.getElementById('news-modal');
+            const container = document.getElementById('news-modal-content');
+            const news = localDB.news.find(item => item.id === newsId);
+
+            if (!news) return;
+
+            const imgUrl = news.image || 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=600';
+
+            container.innerHTML = `
+                <span class="bg-brand-purple text-white text-xs font-bold px-3 py-1 rounded-full uppercase">${news.category}</span>
+                <h3 class="text-2xl font-bold text-brand-plum mt-2">${news.title}</h3>
+                <p class="text-xs text-brand-purple font-semibold"><i class="fa-solid fa-calendar-days"></i> Жарияланды: ${news.date}</p>
+                <img class="w-full h-64 object-cover rounded-2xl border-2 border-brand-purple" src="${imgUrl}" alt="Иллюстрация">
+                <p class="text-sm text-gray-600 leading-relaxed">${news.text}</p>
+            `;
+
+            modal.classList.remove('hidden');
+        };
+
+        window.closeNewsModal = function() {
+            document.getElementById('news-modal').classList.add('hidden');
+        };
+
+        // ОТПРАВКА КЕРІ БАЙЛАНЫС
+        window.handleFormSubmit = function(event) {
+            event.preventDefault();
+            const name = document.getElementById('feedback-name').value;
+            showAlertModal(`Құрметті ${name}! Сіздің хабарламаңыз сәтті жолданды. Жақын арада жауап беріледі.`);
+            event.target.reset();
+        };
+
+        window.showAlertModal = function(text) {
+            document.getElementById('alert-modal-text').innerText = text;
+            document.getElementById('alert-modal').classList.remove('hidden');
+        };
+
+        window.closeAlertModal = function() {
+            document.getElementById('alert-modal').classList.add('hidden');
+        };
+
+        // Запуск базы данных и рендеринга на старте
+        window.addEventListener('load', () => {
+            startDatabase();
+        });
+    </script>
+</body>
+</html>
